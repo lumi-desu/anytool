@@ -22,11 +22,19 @@ class _SettingsPageState extends State<SettingsPage> {
   late bool _styborder;
   late bool _inverttext;
 
+  late final TextEditingController _colorText = TextEditingController();
+
   @override
   void initState() {
     super.initState();
     _styborder = widget.useRounded;
     _inverttext = widget.invertText;
+  }
+
+  @override
+  void dispose() {
+    _colorText.dispose();
+    super.dispose();
   }
 
   @override
@@ -52,6 +60,10 @@ class _SettingsPageState extends State<SettingsPage> {
               setState(() => _inverttext = v);
               widget.onInvertTextChanged(v);
             },
+          ),
+          TextField(controller: _colorText, decoration: InputDecoration(
+            border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(0))),
+            hintText: 'input custom accent color',)
           ),
           ListTile(
             leading: const Icon(Icons.info),

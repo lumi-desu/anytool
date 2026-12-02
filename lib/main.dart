@@ -1,11 +1,15 @@
+import 'package:anytool/page/counter.dart';
 import 'package:anytool/page/ratiocal.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
 import 'page/setting.dart';
 
-const Color themecolorbgDark = Color(0xFF444444);
-const Color themecolorbgLight = Color(0xFFF5F5F5);
-const Color themecolorfg = Color.fromARGB(255, 239, 69, 69);
+const Color colorBGDark = Color(0xFF444444);
+const Color colorBGLight = Color(0xFFF5F5F5);
+Color colorTheme = Color.fromARGB(255, 239, 69, 69);
+const Color colorFGLight = Colors.black;
+const Color colorFGDark = Colors.white;
+
 
 void main() {
   runApp(const MyApp());
@@ -14,24 +18,24 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'AnyTool',
-      // follow system setting
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: themecolorfg, brightness: Brightness.light),
-        scaffoldBackgroundColor: themecolorbgLight,
-        appBarTheme: AppBarTheme(backgroundColor: themecolorfg,),
-        floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: themecolorfg),
+        colorScheme: ColorScheme.fromSeed(seedColor: colorTheme, brightness: Brightness.light),
+        scaffoldBackgroundColor: colorBGLight,
+        appBarTheme: AppBarTheme(backgroundColor: colorTheme,),
+        floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: colorTheme),
+        textTheme: TextTheme(bodyMedium: TextStyle(color: Colors.white)),
       ),
       darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: themecolorfg, brightness: Brightness.dark),
-        scaffoldBackgroundColor: themecolorbgDark,
-        appBarTheme: AppBarTheme(backgroundColor: themecolorfg),
-        primaryColor: themecolorfg,
-        floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: themecolorfg, foregroundColor: Colors.white)
+        colorScheme: ColorScheme.fromSeed(seedColor: colorTheme, brightness: Brightness.dark),
+        scaffoldBackgroundColor: colorBGDark,
+        appBarTheme: AppBarTheme(backgroundColor: colorTheme),
+        primaryColor: colorTheme,
+        floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: colorTheme, foregroundColor: Colors.white),
+        textTheme: TextTheme(bodyMedium: TextStyle(color: Colors.white)),
       ),
       themeMode: ThemeMode.system,
       home: const MyHomePage(title: 'Home'),
@@ -42,11 +46,6 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
   final String title;
 
   @override
@@ -54,8 +53,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {  
-  bool _styborder = false; // drawer rounded when true
-  bool _inverttext = false; // false => white text, true => black text
+  bool _styborder = false;
+  bool _inverttext = false;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +73,7 @@ class _MyHomePageState extends State<MyHomePage> {
             children: [
               DrawerHeader(
                 curve: Easing.standard,
-                decoration: BoxDecoration(color: themecolorfg),
+                decoration: BoxDecoration(color: colorTheme),
                 child: Text('AnyTool', style: TextStyle(fontSize: 24)),
               ),
               ListTile(
@@ -123,21 +122,27 @@ class _MyHomePageState extends State<MyHomePage> {
             //(
               children: [
                 //SizedBox(width: 10, height: 10, child:
-                RawMaterialButton(child: const Icon(Icons.navigate_next), onPressed: () {
+                RawMaterialButton(child: const Icon(Icons.numbers), onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => Tool1(title: 'Yes or No', invertText: _inverttext)),);
                 }),//),
                 //SizedBox(width: 10, height: 10, child:
-                RawMaterialButton(child: const Icon(Icons.navigate_next), onPressed: () {
+                RawMaterialButton(child: const Icon(Icons.numbers), onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => Tool2(title: 'Random Number Gen', invertText: _inverttext)));
                 }),//),
                 //SizedBox(width: 10, height: 10, child:
-                RawMaterialButton(child: const Icon(Icons.navigate_next), onPressed: () {
+                RawMaterialButton(child: const Icon(Icons.rectangle_outlined), onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => Tool3(title: 'Whiteboard', invertText: _inverttext)));
                 }),
                 //)
-                RawMaterialButton(child: const Icon(Icons.navigate_next), onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => RatioCalPage(title: 'Coming Soon', invertText: _inverttext)));
+                RawMaterialButton(child: const Icon(Icons.data_usage), onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => RatioCalPage(title: 'RatioCal', invertText: _inverttext)));
                 }),
+                RawMaterialButton(child: const Icon(Icons.format_list_numbered), onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => CounterPage(title: 'Counter', invertText: _inverttext)));
+                }),
+                // RawMaterialButton(child: const Icon(Icons.navigate_next), onPressed: () {
+                // Navigator.push(context, MaterialPageRoute(builder: (context) => MapPage()));
+                // }),
               ],
             //),
           //],
@@ -217,17 +222,17 @@ class _Tool1 extends State<Tool1> with TickerProviderStateMixin {
   }
 }
 
-class Tool2 extends StatefulWidget { // 1 thing to change here if copy
-  const Tool2({super.key, required this.title, required this.invertText}); // and here
+class Tool2 extends StatefulWidget {
+  const Tool2({super.key, required this.title, required this.invertText});
 
   final String title;
   final bool invertText;
 
   @override
-  State<Tool2> createState() => _Tool2(); // 2 things to change here if copy
+  State<Tool2> createState() => _Tool2();
 }
 
-class _Tool2 extends State<Tool2> with TickerProviderStateMixin { // 2 things
+class _Tool2 extends State<Tool2> with TickerProviderStateMixin {
   int _randomn = 0;
   final Random random = Random();
   double feedback = 0;
@@ -281,17 +286,17 @@ class _Tool2 extends State<Tool2> with TickerProviderStateMixin { // 2 things
   }
 }
 
-class Tool3 extends StatefulWidget { // 1 thing to change here if copy
-  const Tool3({super.key, required this.title, required this.invertText}); // and here
+class Tool3 extends StatefulWidget {
+  const Tool3({super.key, required this.title, required this.invertText});
 
   final String title;
   final bool invertText;
 
   @override
-  State<Tool3> createState() => _Tool3(); // 2 things to change here if copy
+  State<Tool3> createState() => _Tool3();
 }
 
-class _Tool3 extends State<Tool3> { // 2 things
+class _Tool3 extends State<Tool3> {
 
   // store position with its paint properties; null offset marks stroke break
   final List<DrawPoint> points = [];
