@@ -1,3 +1,4 @@
+import 'package:anytool/main.dart';
 import 'package:flutter/material.dart';
 
 class CounterPage extends StatefulWidget {
@@ -25,9 +26,21 @@ class _CounterPageState extends State<CounterPage> {
     });
   }
 
+  void _removeClick() {
+    setState(() {
+      count--;
+    });
+  }
+
   void _saveClick() {
     setState(() {
       save.add(count);
+    });
+  }
+
+  void _resetClick() {
+    setState(() {
+      count = 0;
     });
   }
     
@@ -37,6 +50,8 @@ class _CounterPageState extends State<CounterPage> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(widget.title),
+        foregroundColor: widget.invertText ? Colors.black : Colors.white,
+        backgroundColor: colorTheme,
       ),
       body: Row(
         children: [Expanded(
@@ -65,8 +80,12 @@ class _CounterPageState extends State<CounterPage> {
                     Text('$count times', style: TextStyle(color: widget.invertText ? Colors.black : Colors.white)),
                     SizedBox(height: 8),
                     ElevatedButton(onPressed: _addClick, child: Text("+1")),
-                    SizedBox(height: 64),
+                    SizedBox(height: 4),
+                    ElevatedButton(onPressed: _removeClick, child: Text("-1")),
+                    SizedBox(height: 32),
                     ElevatedButton(onPressed: _saveClick, child: Text("save")),
+                    SizedBox(height: 16),
+                    ElevatedButton(onPressed: _resetClick, child: Text("reset")),
                   ],
                 ),
               )

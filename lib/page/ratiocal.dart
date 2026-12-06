@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:anytool/main.dart';
 
 class RatioCalPage extends StatefulWidget {
 
@@ -9,7 +10,8 @@ class RatioCalPage extends StatefulWidget {
   const RatioCalPage({
     super.key,
     required this.invertText,
-    required this.title
+    required this.title,
+    // required this.colorTheme
     });
 
   @override
@@ -33,14 +35,14 @@ class _RatioCalPageState extends State<RatioCalPage> {
     });
   }
 
-  // @override
-  // void dispose() {
-  //   _timer?.cancel();
-  //   _textr1.dispose();
-  //   _textr2.dispose();
-  //   _textw.dispose();
-  //   super.dispose();
-  // }
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _textR1.dispose();
+    _textR2.dispose();
+    _textW.dispose();
+    super.dispose();
+  }
 
   void _calTimer() {
     int? numR1 = int.tryParse(_textR1.text);
@@ -63,15 +65,9 @@ class _RatioCalPageState extends State<RatioCalPage> {
     }
   }
 
-  void _addClick() {
+  void _changeBGClick() {
     setState(() {
       inserthere++;
-    });
-  }
-
-  void _saveClick() {
-    setState(() {
-      // save.add(count);
     });
   }
 
@@ -80,9 +76,18 @@ class _RatioCalPageState extends State<RatioCalPage> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text('${widget.title} (Coming Soon: ratio and size preview + IRL object ref)'),
+        backgroundColor: colorTheme,
+        foregroundColor: widget.invertText ? Colors.black : Colors.white,
       ),
-      body: Padding(
+      body: Container(decoration: BoxDecoration(
+        image: DecorationImage(image: NetworkImage('https://github.com/lumi-desu/ratiocal/blob/main/RatioCal/Akane%20Icon%20576.png?raw=true'), 
+        fit: BoxFit.cover,
+        opacity: 0.15,
+        colorFilter: ColorFilter.mode(Colors.black, BlendMode.colorDodge),
+        ),
+
+      ), child: Padding(
         padding: EdgeInsetsGeometry.directional(start: 200, end: 200),
         child: Row(
           children: [
@@ -102,19 +107,14 @@ class _RatioCalPageState extends State<RatioCalPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  // Text('$inserthere', style: TextStyle(color: widget.invertText ? Colors.black : Colors.white)),
-                  // SizedBox(height: 8),
-                  // ElevatedButton(onPressed: _addClick, child: Text("+1")),
-                  // SizedBox(height: 64),
                   TextField(controller: _textR2, decoration: const InputDecoration(labelText: "Ratio 2")),
                   TextField(controller: _textH, decoration: const InputDecoration(labelText: "Height"), readOnly: true,),
-                  const Text("Coming Soon: add ratio and size preview + IRL object ref"),
                 ],
               ),
             )
           ],
         ),
       )
-    );
+    ));
   }
 }

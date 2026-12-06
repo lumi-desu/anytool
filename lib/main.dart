@@ -55,6 +55,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {  
   bool _styborder = false;
   bool _inverttext = false;
+  Brightness _invertUI = Brightness.dark;
 
   @override
   Widget build(BuildContext context) {
@@ -87,8 +88,11 @@ class _MyHomePageState extends State<MyHomePage> {
                       builder: (context) => SettingsPage(
                         useRounded: _styborder,
                         invertText: _inverttext,
+                        invertUI: _invertUI,
                         onUseRoundedChanged: (v) => setState(() => _styborder = v),
                         onInvertTextChanged: (v) => setState(() => _inverttext = v),
+                        onColorChanged: (v) => setState(() => colorTheme = v),
+                        onInvertUIChanged: (brightness) => setState(() => _invertUI = brightness),
                       ),
                     ),
                   );
@@ -110,6 +114,7 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         //backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(widget.title),
+        backgroundColor: colorTheme,
       ),
       body: Padding(
         padding: const EdgeInsetsGeometry.all(8),
@@ -201,6 +206,8 @@ class _Tool1 extends State<Tool1> with TickerProviderStateMixin {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(widget.title),
+        backgroundColor: colorTheme,
+        foregroundColor: widget.invertText ? Colors.black : Colors.white,
       ),
       body: Center(
         child: Column(
@@ -265,6 +272,8 @@ class _Tool2 extends State<Tool2> with TickerProviderStateMixin {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(widget.title),
+        backgroundColor: colorTheme,
+        foregroundColor: widget.invertText ? Colors.black : Colors.white,
       ),
       body: Center(
         child: Column(
@@ -311,6 +320,8 @@ class _Tool3 extends State<Tool3> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(widget.title),
+        backgroundColor: colorTheme,
+        foregroundColor: widget.invertText ? Colors.black : Colors.white,
       ),
       body: Stack(
         children: [
@@ -350,6 +361,7 @@ class _Tool3 extends State<Tool3> {
                   // color buttons
                   FloatingActionButton.small(
                     heroTag: 'color_red',
+                    // foregroundColor: theme,
                     backgroundColor: Colors.red,
                     onPressed: () => setState(() => selectedColor = Colors.red),
                   ),
