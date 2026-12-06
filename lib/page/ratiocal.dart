@@ -24,6 +24,7 @@ class _RatioCalPageState extends State<RatioCalPage> {
   late final TextEditingController _textR2 = TextEditingController();
   late final TextEditingController _textW = TextEditingController();
   late final TextEditingController _textH = TextEditingController();
+  bool noBG = false;
 
   Timer? _timer;
 
@@ -71,6 +72,12 @@ class _RatioCalPageState extends State<RatioCalPage> {
     });
   }
 
+  void _noBGClick() {
+    setState(() {
+      noBG = noBG ? false : true;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,7 +90,7 @@ class _RatioCalPageState extends State<RatioCalPage> {
       body: Container(decoration: BoxDecoration(
         image: DecorationImage(image: NetworkImage('https://github.com/lumi-desu/ratiocal/blob/main/RatioCal/Akane%20Icon%20576.png?raw=true'), 
         fit: BoxFit.cover,
-        opacity: 0.15,
+        opacity: noBG ? 0 : 0.15,
         colorFilter: ColorFilter.mode(Colors.black, BlendMode.colorDodge),
         ),
 
@@ -111,7 +118,13 @@ class _RatioCalPageState extends State<RatioCalPage> {
                   TextField(controller: _textH, decoration: const InputDecoration(labelText: "Height"), readOnly: true,),
                 ],
               ),
-            )
+            ),
+            // Stack(children: [
+              Column(mainAxisAlignment: MainAxisAlignment.end, children: [ElevatedButton(onPressed: _noBGClick, child: Text("BG")),SizedBox(height: 192)])
+              // SizedBox(height: 16,),
+              
+            // ]
+            // ),
           ],
         ),
       )
